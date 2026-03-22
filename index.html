@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel Art Converter</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@700;800&display=swap');
+    </style>
+    <link rel="stylesheet" href="assets/style.css">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Pixel<span>Art</span></h1>
+        <p>Convertisseur d'image → pixel art téléchargeable</p>
+    </header>
+
+    <div class="card">
+
+        <div class="dropzone" id="dropzone">
+            <input type="file" id="fileInput" accept="image/*">
+            <div class="dropzone-icon">
+                <ion-icon name="cloud-upload-outline"></ion-icon>
+            </div>
+            <p><strong>Clique ou glisse</strong> une image ici</p>
+            <p>JPG, PNG, WEBP — max 10Mo</p>
+        </div>
+
+        <div class="divider" style="margin-top:24px"></div>
+
+        <div class="controls">
+
+            <div class="ctrl-row">
+                <span class="ctrl-label">Taille pixel</span>
+                <input type="range" id="pixelSize" min="2" max="32" value="8" step="1">
+                <span class="ctrl-val" id="pixelSizeVal">8px</span>
+            </div>
+
+            <div class="ctrl-row">
+                <span class="ctrl-label">Palette</span>
+                <div class="palette-grid" id="paletteGrid"></div>
+            </div>
+
+            <div class="ctrl-row">
+                <span class="ctrl-label">Couleurs max</span>
+                <input type="range" id="colorCount" min="2" max="32" value="0" step="1">
+                <span class="ctrl-val" id="colorCountVal">Toutes</span>
+            </div>
+
+        </div>
+
+        <div class="preview-area" id="previewArea">
+            <div class="divider"></div>
+            <div class="preview-grid">
+                <div class="preview-box">
+                    <span class="preview-label">Original</span>
+                    <img id="originalImg" src="" alt="original">
+                </div>
+                <div class="preview-box">
+                    <span class="preview-label">Pixel Art</span>
+                    <canvas id="outputCanvas"></canvas>
+                </div>
+            </div>
+            <div class="btn-row">
+                <button class="btn btn-primary" onclick="renderPixelArt()">↺ Actualiser</button>
+                <button class="btn btn-dl" onclick="downloadResult()">↓ Télécharger PNG</button>
+                <button class="btn btn-secondary" onclick="resetAll()">✕ Nouvelle image</button>
+            </div>
+            <p class="status" id="status"></p>
+        </div>
+
+    </div>
+
+    <canvas id="workCanvas" style="display:none"></canvas>
+
+    <script src="assets/script.js"></script>
+</body>
+
+</html>
